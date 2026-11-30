@@ -1,0 +1,38 @@
+# auditd.rules – Capstone hardening rules
+# Author: Vibhav Kaushik | Roll No: 2601660020
+# Place in /etc/audit/rules.d/hardening.rules and run: augenrules --load
+
+# Delete all existing rules
+-D
+
+# Buffer size
+-b 8192
+
+# Failure mode (1 = printk, 2 = panic)
+-f 1
+
+# Monitor privileged command execution
+-a always,exit -F arch=b64 -S execve -k privileged
+-a always,exit -F arch=b32 -S execve -k privileged
+
+# Monitor identity changes
+-w /etc/passwd -p wa -k identity
+-w /etc/group -p wa -k identity
+-w /etc/shadow -p wa -k identity
+-w /etc/sudoers -p wa -k identity
+-w /etc/sudoers.d/ -p wa -k identity
+
+# Monitor SSH configuration
+-w /etc/ssh/sshd_config -p wa -k sshd_config
+
+# Monitor login/logout
+-w /var/log/faillog -p wa -k logins
+-w /var/log/lastlog -p wa -k logins
+
+# Monitor network configuration changes
+-a always,exit -F arch=b64 -S sethostname,setdomainname -k network_mod
+-w /etc/hosts -p wa -k network_mod
+-w /etc/network/ -p wa -k network_mod
+
+# Make configuration immutable (optional – comment out during testing)
+# -e 2

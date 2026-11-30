@@ -1,0 +1,13 @@
+# WireGuard Client Configuration Example
+# Author: Vibhav Kaushik | Roll No: 2601660020
+
+[Interface]
+PrivateKey = <CLIENT_PRIVATE_KEY_REDACTED>
+Address = 10.10.0.2/32
+DNS = 1.1.1.1
+
+[Peer]
+PublicKey = <SERVER_PUBLIC_KEY_REDACTED>
+Endpoint = vpn.example.com:51820
+AllowedIPs = 0.0.0.0/0          # Full tunnel (or restrict to internal subnets)
+PersistentKeepalive = 25

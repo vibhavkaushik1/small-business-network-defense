@@ -1,0 +1,10 @@
+# Sample fail2ban.log – Capstone evidence
+# Author: Vibhav Kaushik | Roll No: 2601660020
+
+2026-11-28 14:22:18,123 fail2ban.actions        [892]: NOTICE  [sshd] Ban 203.0.113.45
+2026-11-28 14:22:18,145 fail2ban.actions        [892]: NOTICE  [sshd] 203.0.113.45 already banned
+2026-11-28 16:05:33,201 fail2ban.actions        [892]: NOTICE  [sshd] Unban 203.0.113.45
+2026-11-29 09:14:02,088 fail2ban.filter         [892]: INFO    [sshd] Found 198.51.100.88 - 2026-11-29 09:13:55
+2026-11-29 09:14:07,112 fail2ban.filter         [892]: INFO    [sshd] Found 198.51.100.88 - 2026-11-29 09:14:01
+2026-11-29 09:14:12,134 fail2ban.filter         [892]: INFO    [sshd] Found 198.51.100.88 - 2026-11-29 09:14:08
+2026-11-29 09:14:12,156 fail2ban.actions        [892]: NOTICE  [sshd] Ban 198.51.100.88

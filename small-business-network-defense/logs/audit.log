@@ -1,0 +1,8 @@
+# Sample audit.log excerpts – Capstone evidence
+# Author: Vibhav Kaushik | Roll No: 2601660020
+
+type=USER_CMD msg=audit(1732800001.123:456): pid=2341 uid=1000 auid=1000 ses=3 msg='cwd="/home/deploy" cmd="/usr/bin/sudo apt update" terminal=pts/0 res=success'
+type=SYSCALL msg=audit(1732800015.456:457): arch=c000003e syscall=59 success=yes exit=0 a0=7f8b2c0012a0 a1=7f8b2c0018e0 a2=7f8b2c0020f0 a3=0 items=2 ppid=2340 pid=2341 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=3 comm="apt" exe="/usr/bin/apt" key="privileged"
+type=CONFIG_CHANGE msg=audit(1732800100.789:460): auid=1000 ses=3 op="add_rule" key="identity" list=4 res=1
+type=PATH msg=audit(1732800150.234:465): item=0 name="/etc/passwd" inode=12345 dev=08:01 mode=0100644 ouid=0 ogid=0 rdev=00:00 nametype=NORMAL cap_fp=0 cap_fi=0 cap_fe=0 cap_fver=0
+type=SYSCALL msg=audit(1732800150.234:465): arch=c000003e syscall=2 success=yes exit=3 a0=7ffd12345678 a1=0 a2=1b6 a3=0 items=1 ppid=2500 pid=2501 auid=1000 uid=0 gid=0 euid=0 suid=0 fsuid=0 egid=0 sgid=0 fsgid=0 tty=pts0 ses=3 comm="usermod" exe="/usr/sbin/usermod" key="identity"
